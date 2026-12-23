@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e17">
+  <title>Cache Storm Shield</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Cache Storm Shield ana sayfa">
+        <span class="brand-mark"><i></i><i></i><i></i><b></b></span>
+        <span><strong>cache<span>storm</span></strong><small>SHIELD</small></span>
+      </a>
+      <div class="nav-label">ÇALIŞMA ALANI</div>
+      <nav class="main-nav" aria-label="Ana gezinme">
+        <a class="nav-item active" href="#overview"><span class="nav-icon grid-icon"></span><span>Genel Bakış</span><b></b></a>
+        <a class="nav-item" href="#keys"><span class="nav-icon layers-icon"></span><span>Cache anahtarları</span><b class="nav-count" id="sidebar-key-count">0</b></a>
+        <a class="nav-item" href="#proxy"><span class="nav-icon route-icon">↗</span><span>Proxy &amp; SDK</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="health-card"><span class="pulse-dot"></span><span><strong>Yerel servis</strong><small id="health-label">Kontrol ediliyor</small></span><span class="health-check">✓</span></div>
+        <div class="sidebar-meta"><span class="version-tag">v1.0.0</span><span>Node.js · in-memory</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Çalışma alanı</span><b>/</b><strong>Cache katmanı</strong></div>
+        <div class="top-actions"><div class="live-indicator"><span class="pulse-dot"></span>CANLI METRİKLER</div><button class="icon-button" id="refresh-button" title="Metrikleri yenile" aria-label="Metrikleri yenile">↻</button><div class="avatar">CS</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span>PERFORMANS MERKEZİ</div><h1>Cache katmanı <span>genel bakış</span></h1><p>Tekrarlanan yükü birleştir, güncel olmayan veriyi bekletmeden sun.</p></div>
+        <div class="heading-actions"><span class="status-chip"><span class="pulse-dot"></span><span id="origin-mode">Demo kaynağı hazır</span></span><button class="button button-secondary" id="reset-metrics">Metrikleri sıfırla</button></div>
+      </section>
+
+      <section class="metric-grid" aria-label="Performans metrikleri">
+        <article class="metric-card accent-cyan"><div class="metric-top"><span>Cache hit oranı</span><span class="metric-glyph">◉</span></div><div class="metric-value"><strong id="hit-rate">0.0</strong><span>%</span></div><div class="metric-foot"><span class="mini-bar"><i id="hit-progress"></i></span><small><b id="hits">0</b> hit · <b id="misses">0</b> miss</small></div></article>
+        <article class="metric-card accent-violet"><div class="metric-top"><span>Singleflight birleşimi</span><span class="metric-glyph">⇉</span></div><div class="metric-value"><strong id="singleflight">0</strong></div><div class="metric-foot"><span class="metric-note">Bekleyen aynı-anahtar istekleri</span><span class="tiny-tag" id="saved-requests">0 birleştirildi</span></div></article>
+        <article class="metric-card accent-amber"><div class="metric-top"><span>Stale-while-revalidate</span><span class="metric-glyph">⟳</span></div><div class="metric-value"><strong id="stale-count">0</strong></div><div class="metric-foot"><span class="metric-note"><b id="revalidations">0</b> arka plan yenilemesi</span><span class="status-dot-label"><i></i>Engelsiz yanıt</span></div></article>
+        <article class="metric-card accent-green"><div class="metric-top"><span>Tail latency <small>(p95)</small></span><span class="metric-glyph">⌁</span></div><div class="metric-value"><strong id="p95">0.00</strong><span>ms</span></div><div class="metric-foot"><span class="metric-note">p50 <b id="p50">0.00 ms</b></span><span class="tiny-tag green-tag">ölçülen</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel latency-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">İSTEK SÜRESİ</div><h2>Yanıt gecikmesi</h2></div><div class="chart-legend"><span><i class="legend-cyan"></i>İstek</span><span><i class="legend-line"></i>p95</span><span class="time-window">SON ÖRNEKLER</span></div></div>
+          <div class="chart-wrap"><div class="chart-y-labels"><span>yüksek</span><span>orta</span><span>düşük</span></div><div class="chart-area"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i></div><svg id="latency-chart" viewBox="0 0 760 196" preserveAspectRatio="none" role="img" aria-label="Son isteklerin gecikme grafiği"><defs><linearGradient id="fillGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#50d7dc" stop-opacity=".24"/><stop offset="100%" stop-color="#50d7dc" stop-opacity="0"/></linearGradient></defs><path id="chart-fill" d="" fill="url(#fillGradient)"/><path id="chart-line" d="" fill="none" stroke="#63dbe0" stroke-width="2.5" vector-effect="non-scaling-stroke"/><g id="chart-points"></g></svg><div id="chart-empty" class="chart-empty">İstekler geldikçe gecikme grafiği burada görünür.</div></div></div>
+          <div class="chart-footer"><span><i class="origin-dot"></i>Cache yanıtı</span><span><i class="origin-dot origin-slow"></i>Kaynak yenilemesi</span><span class="chart-samples"><b id="sample-count">0</b> örnek</span></div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">YÜK TESTİ</div><h2>Stampede simülatörü</h2></div><span class="spark-icon">ϟ</span></div>
+          <p class="panel-copy">Aynı cache anahtarına aynı anda gelen istekleri tek kaynak çağrısına indir.</p>
+          <div class="burst-callout"><span class="callout-icon">↯</span><span><b id="burst-result">Örnek yük hazır</b><small id="burst-detail">Kontrollü demo kaynağı · 210 ms origin</small></span></div>
+          <button class="button button-primary" id="burst-button"><span>ϟ</span> 40 istekle test et <i>→</i></button>
+          <div class="activity-foot"><span><i class="activity-dot"></i>Tek anahtar · eşzamanlı</span><span id="last-burst">Henüz test yapılmadı</span></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel keys-panel" id="keys">
+          <div class="panel-heading keys-heading"><div><div class="panel-kicker">BELLEK DURUMU</div><h2>Cache anahtarları <span class="count-pill" id="key-count">0</span></h2></div><button class="text-button" id="clear-cache">Tümünü temizle <span>↗</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>ANAHTAR</th><th>DURUM</th><th>YAŞ</th><th>BOYUT</th><th></th></tr></thead><tbody id="keys-body"><tr class="empty-row"><td colspan="5"><span class="empty-icon">◫</span>Henüz cache anahtarı yok. Bir test isteği göndererek başla.</td></tr></tbody></table></div>
+          <div class="table-footer"><span><span class="pulse-dot"></span> Bellek içi cache</span><span id="cache-summary">0 / 1.000 kayıt</span></div>
+        </article>
+
+        <article class="panel policy-panel" id="proxy">
+          <div class="panel-heading"><div><div class="panel-kicker">AKTİF POLİTİKA</div><h2>Cache davranışı</h2></div><span class="policy-icon">⌘</span></div>
+          <div class="policy-row"><span><i class="policy-symbol fresh-symbol">●</i><span><b>Fresh TTL</b><small>Doğrudan cache hit</small></span></span><strong id="ttl-setting">5 s</strong></div>
+          <div class="policy-row"><span><i class="policy-symbol stale-symbol">↻</i><span><b>Stale penceresi</b><small>Arka planda yenile</small></span></span><strong id="stale-setting">25 s</strong></div>
+          <div class="policy-row"><span><i class="policy-symbol cap-symbol">▤</i><span><b>Maks. kayıt</b><small>LRU tahliyesi</small></span></span><strong id="max-setting">1.000</strong></div>
+          <div class="policy-note"><span>i</span><p>Uygulama entegrasyonu için <code>cache-shield.js</code> içindeki <code>shield.get(key, loader)</code> fonksiyonunu kullan.</p></div>
+        </article>
+      </section>
+      <footer class="page-footer"><span>Cache Storm Shield <b>·</b> Singleflight + Stale-While-Revalidate</span><span><i class="pulse-dot"></i> Ölçümler bu yerel çalışma oturumuna ait</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
