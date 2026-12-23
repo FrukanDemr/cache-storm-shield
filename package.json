@@ -1,0 +1,14 @@
+{
+  "name": "cache-storm-shield",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Singleflight and stale-while-revalidate cache layer with a local dashboard and proxy/SDK.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
